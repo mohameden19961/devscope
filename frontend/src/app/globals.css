@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --ink: #0c0c0f;
+  --ink-soft: #3d3d4a;
+  --ink-muted: #8b8b9a;
+  --surface: #ffffff;
+  --surface-2: #f7f7f9;
+  --surface-3: #f0f0f4;
+  --border: #e8e8ef;
+  --border-strong: #d0d0dc;
+  --accent: #5b4cf5;
+  --accent-soft: #ede9ff;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--surface-2); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes logEntry { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes scoreReveal { from { stroke-dashoffset: 339; } }
+
+.animate-fade-up { animation: fadeUp 0.5s ease-out forwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+.log-entry { animation: logEntry 0.25s ease-out forwards; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s; }
+.card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); border-color: var(--border-strong); }
+.card-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.09); }
+
+.skeleton { background: linear-gradient(90deg, var(--surface-3) 25%, var(--surface-2) 50%, var(--surface-3) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
+
+.score-circle { animation: scoreReveal 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.progress-fill { transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+.markdown-body { font-family: var(--font-body); color: var(--ink-soft); line-height: 1.8; font-size: 0.9rem; }
+.markdown-body h1, .markdown-body h2, .markdown-body h3 { font-family: var(--font-display); color: var(--ink); margin: 1.5em 0 0.5em; }
+.markdown-body h1 { font-size: 1.4rem; } .markdown-body h2 { font-size: 1.15rem; } .markdown-body h3 { font-size: 1rem; }
+.markdown-body p { margin: 0.6em 0; }
+.markdown-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.markdown-body code { background: var(--surface-3); padding: 0.15em 0.4em; border-radius: 5px; font-size: 0.82em; font-family: var(--font-mono); }
+.markdown-body pre { background: var(--ink); color: #e5e7eb; padding: 1rem 1.25rem; border-radius: 12px; overflow-x: auto; margin: 1em 0; }
+.markdown-body pre code { background: none; color: inherit; padding: 0; }
+.markdown-body ul, .markdown-body ol { padding-left: 1.4rem; margin: 0.5em 0; }
+.markdown-body li { margin: 0.2em 0; }
+.markdown-body blockquote { border-left: 3px solid var(--border-strong); padding-left: 1rem; color: var(--ink-muted); margin: 1em 0; font-style: italic; }
+.markdown-body img { max-width: 100%; border-radius: 10px; }
+.markdown-body table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 0.875rem; }
+.markdown-body th, .markdown-body td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+.markdown-body th { background: var(--surface-3); font-weight: 600; }
+.markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5em 0; }
